@@ -22,7 +22,7 @@ Instead, build the libtensorflow_cc target:
 >     # for debug lib
 >     bazel build //tensorflow:libtensorflow_cc.so
 
-This will build a *libtensorflow_cc.so* file in [your_tensorflow_src_path]/bazel-bin/tensorflow
+This will build a *libtensorflow_cc.so* file in *[your_tensorflow_src_path]/bazel-bin/tensorflow*
 
 
 ##3. Set library search path
