@@ -21,3 +21,8 @@ Instead, build the libtensorflow_cc target:
 
 >     # for debug lib
 >     bazel build //tensorflow:libtensorflow_cc.so
+
+
+Copy library
+
+Headers
