@@ -1,9 +1,9 @@
 ##0. Download openFrameworks
-Get openframeworks ([download prepackaged](http://openframeworks.cc/download/) or clone [repo](https://github.com/openframeworks/openframeworks)).
+Get openframeworks (clone [repo](https://github.com/openframeworks/openframeworks) or [download zip](http://openframeworks.cc/download/)).
 
 ##1. Download ofxMSATensorFlow source
-* clone the repo from https://github.com/memo/ofxMSATensorFlow
-* or download as zip from https://github.com/memo/ofxMSATensorFlow/archive/master.zip
+Get ofxMSATensorFlow (clone [repo](https://github.com/memo/ofxMSATensorFlow) or [download zip](https://github.com/memo/ofxMSATensorFlow/archive/master.zip
+)).
 
 Like most openframeworks addons, ideally place the source in *[your_openframeworks_folder] / addons / ofxMSATensorFlow*
 
