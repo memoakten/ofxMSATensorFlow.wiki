@@ -5,16 +5,20 @@
 Like most openframeworks addons, ideally place the source in *[your_openframeworks_folder] / addons / ofxMSATensorFlow*
 
 
-##2. Download the binaries for the examples
+##2. Download binaries for the examples
 The source that you just downloaded above doesn't include any binaries (they're too big for a github repo). So for any examples that you'd like to try, download the associated example-XXX-data.tar.gz files from https://github.com/memo/ofxMSATensorFlow/releases
 
-Extract the zips and copy the files to their corresponding folders. e.g. from *example-mnist-data.tar.gz / data* to *ofxMSATensorFlow / example-mnist / bin / data* etc. 
+Extract the zips and copy the files to their corresponding folders.
+
+e.g. from *example-mnist-data.tar.gz / data* to *ofxMSATensorFlow / example-mnist / bin / data*
 
 
 ##3. Download pre-compiled tensorflow library
 Download the pre-compiled ofxMSATensorFlow_lib_XXX library for your system/platform from https://github.com/memo/ofxMSATensorFlow/releases
 
 Extract this zip and copy the *libtensorflow_cc.so* file to *ofxMSATensorFlow / libs / tensorflow / [linux64 or osx] / libtensorflow_cc.so*
+
+Note, to use the GPU, you need the relevant library (with GPU in its name) and make sure to have the appropriate versions of CUDA and cuDNN installed. 
 
 
 ##4. Set library search path
