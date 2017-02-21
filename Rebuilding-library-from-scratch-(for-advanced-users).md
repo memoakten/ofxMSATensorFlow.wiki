@@ -14,10 +14,10 @@ You do not need to build or install the pip package (unless you want to for some
 Instead, build the libtensorflow_cc target:
 
 >     # for CPU only optimised (release) lib
->     bazel build -c opt //tensorflow:libtensorflow_cc.so
+>     bazel build --config=opt //tensorflow:libtensorflow_cc.so
 
 >     # for GPU optimised (release) lib (make sure you've followed CUDA/cuDNN setup instructions and run configure accordingly)
->     bazel build -c opt --config=cuda //tensorflow:libtensorflow_cc.so
+>     bazel build --config=opt --config=cuda //tensorflow:libtensorflow_cc.so
 
 >     # for debug lib
 >     bazel build //tensorflow:libtensorflow_cc.so
