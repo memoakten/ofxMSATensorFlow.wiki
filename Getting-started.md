@@ -15,7 +15,7 @@ e.g. from *example-mnist-data.tar.gz / data* --> *ofxMSATensorFlow / example-mni
 Download ofxMSATensorFlow_lib_XXX.tar.gz for your system/platform from [releases](https://github.com/memo/ofxMSATensorFlow/releases). This contains the precompiled *libtensorflow_cc.so* library you need in the next step. Note, to use the GPU, you need the relevant library (with GPU in the .tar.gz name) and make sure to have the appropriate versions of CUDA and cuDNN installed. 
 
 
-##4. Set library search path
+##4. Copy library and set search path
 Copy the *libtensorflow_cc.so* file --> *ofxMSATensorFlow / libs / tensorflow / [linux64 or osx] / libtensorflow_cc.so*
 
 Note that the *libtensorflow_cc.so* file is a *shared* library, not a *static* library (as is the convention with openframeworks addons, making executables self-contained, and much easier to distribute). So when running an application that uses ofxMSATensorFlow, the operating system will need access to the *libtensorflow_cc.so* file, and will need to know where to find it. So you have two options:
