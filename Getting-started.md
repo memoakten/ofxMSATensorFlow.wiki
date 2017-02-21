@@ -1,25 +1,18 @@
 ##0. Download openFrameworks
-Get openframeworks (clone [repo](https://github.com/openframeworks/openframeworks) or [download zip](http://openframeworks.cc/download/)).
+Get openframeworks (clone [repo](https://github.com/openframeworks/openframeworks) or [download prepackaged](http://openframeworks.cc/download/)).
 
 ##1. Download ofxMSATensorFlow source
-Get ofxMSATensorFlow (clone [repo](https://github.com/memo/ofxMSATensorFlow) or [download zip](https://github.com/memo/ofxMSATensorFlow/archive/master.zip
+Get ofxMSATensorFlow (clone [repo](https://github.com/memo/ofxMSATensorFlow) or [prepackaged zip](https://github.com/memo/ofxMSATensorFlow/archive/master.zip
 )).
 
-Like most openframeworks addons, ideally place the source in *[your_openframeworks_folder] / addons / ofxMSATensorFlow*
-
-
 ##2. Download binaries for the examples
-The source that you just downloaded above doesn't include any binaries (they're too big for a github repo). So for any examples that you'd like to try, download the associated example-XXX-data.tar.gz files from https://github.com/memo/ofxMSATensorFlow/releases
-
-Extract the zips and copy the files to their corresponding folders.
+The source that you just downloaded above doesn't include any binaries (they're too big for a github repo). So for any examples that you'd like to try, download the associated example-XXX-data.tar.gz file from [releases](https://github.com/memo/ofxMSATensorFlow/releases) and extract to the corresponding folder.
 
 e.g. from *example-mnist-data.tar.gz / data* --> *ofxMSATensorFlow / example-mnist / bin / data*
 
 
-##3. Download pre-compiled tensorflow library
-Download and unzip the pre-compiled ofxMSATensorFlow_lib_XXX library for your system/platform from https://github.com/memo/ofxMSATensorFlow/releases
-
-Note, to use the GPU, you need the relevant library (with GPU in its name) and make sure to have the appropriate versions of CUDA and cuDNN installed. 
+##3. Download precompiled tensorflow library
+Download ofxMSATensorFlow_lib_XXX.tar.gz for your system/platform from [releases](https://github.com/memo/ofxMSATensorFlow/releases). This contains the precompiled *libtensorflow_cc.so* library you need in the next step. Note, to use the GPU, you need the relevant library (with GPU in the .tar.gz name) and make sure to have the appropriate versions of CUDA and cuDNN installed. 
 
 
 ##4. Set library search path
