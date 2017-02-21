@@ -37,4 +37,4 @@ If you are upgrading to a new version of tensorflow, there might be new *tensorf
 If you are upgrading to a new version of tensorflow which requires a new version of protobuf, there might be new *protobuf* headers (you'll realise this is the case if you get compiler errors referencing missing or out of date protobuf headers). If this is the case, you'll need to copy the required protobuf headers to *ofxMSATensorFlow / libs / google / include / google / protobuf*
 
 1. Install protobuf as explained at https://github.com/google/protobuf/tree/master/src (either clone [repo](https://github.com/google/protobuf/) or download [prepackaged](https://github.com/google/protobuf/releases)) 
-2. Copy the header files at /usr/include/google/protobuf (or wherever you installed it) to *ofxMSATensorFlow / libs / google / include / google / protobuf*
+2. Copy the header files at /usr/local/include/google/protobuf (or wherever you installed it) to *ofxMSATensorFlow / libs / google / include / google / protobuf*
