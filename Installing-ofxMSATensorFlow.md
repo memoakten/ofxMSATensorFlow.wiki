@@ -1,23 +1,23 @@
-# 1. Download ofxMSATensorFlow source
+## 1. Download ofxMSATensorFlow source
 * clone the repo from https://github.com/memo/ofxMSATensorFlow
 * or download as zip from https://github.com/memo/ofxMSATensorFlow/archive/master.zip
 
 Like most openframeworks addons, ideally place the source in *[your_openframeworks_folder] / addons / ofxMSATensorFlow*
 
 
-#2. Download the binaries for the examples
+##2. Download the binaries for the examples
 The source that you just downloaded above doesn't include any binaries (they're too big for a github repo). So for any examples that you'd like to try, download the associated example-XXX-data.tar.gz files from https://github.com/memo/ofxMSATensorFlow/releases
 
 Extract the zips and copy the files to their corresponding folders. e.g. from *example-mnist-data.tar.gz / data* to *ofxMSATensorFlow / example-mnist / bin / data* etc. 
 
 
-#3. Download the pre-compiled tensorflow library binary.
+##3. Download pre-compiled tensorflow library
 Download the pre-compiled ofxMSATensorFlow_lib_XXX library for your system/platform from https://github.com/memo/ofxMSATensorFlow/releases
 
 Extract this zip and copy the *libtensorflow_cc.so* file to *ofxMSATensorFlow / libs / tensorflow / [linux64 or osx] / libtensorflow_cc.so*
 
 
-#4. Set library search path
+##4. Set library search path
 Note that the *libtensorflow_cc.so* file is a *shared* library, not a *static* library (as is the convention with openframeworks addons). So when running an application that uses ofxMSATensorFlow, the operating system will need access to the *libtensorflow_cc.so* file, and will need to know where to find it. So you have two options:
 
 * If you already have a library folder that you use for common shared libraries (and is in your library search path), copy the *libtensorflow_cc.so* file in there. (Remember to reload the list. E.g. with *sudo ldconfig*)
