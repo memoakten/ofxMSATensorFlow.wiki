@@ -1,6 +1,6 @@
 If you'd like to upgrade the addon's tensorflow to a new version, or rebuild the library for a new platform (e.g. debug vs release, GPU vs CPU etc) then follow the instructions below. 
 
-*This has been tested on Ubuntu 16.04 and OSX 10.12.3 only, but should work on other *nix and OSX too. Apparently Bazel on Windows is currently experimental.*
+*This has been tested on Ubuntu 16.04 and OSX 10.12.3, but should work on other *nix and OSX. Apparently Bazel on Windows is currently experimental.*
 
 ##1. Get the tensorflow source
 Follow instructions at https://www.tensorflow.org/install/install_sources until the build command. i.e.:
