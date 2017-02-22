@@ -12,7 +12,7 @@ e.g. from *example-mnist-data.tar.gz / data* --> *ofxMSATensorFlow / example-mni
 
 
 ##3. Download precompiled tensorflow library
-Download ofxMSATensorFlow_lib_XXX.tar.gz for your system/platform from [releases](https://github.com/memo/ofxMSATensorFlow/releases). This contains the precompiled *libtensorflow_cc.so* library you need in the next step. Note, to use the GPU, you need the relevant library (with GPU in the .tar.gz name) and make sure to have the appropriate versions of CUDA and cuDNN installed. 
+Download lib_XXX.tar.gz for your system/platform from [releases](https://github.com/memo/ofxMSATensorFlow/releases). This contains the precompiled *libtensorflow_cc.so* library you need in the next step. NOPT vs OPT is Non-optimised vs Optimised (i.e. --config=opt). To use the GPU, you need the relevant library (with CUDA in the .tar.gz name) and make sure to have the appropriate versions of CUDA and cuDNN installed. 
 
 
 ##4. Copy library and set search path
