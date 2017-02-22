@@ -25,7 +25,7 @@ Note that the *libtensorflow_cc.so* file is a *shared* library, not a *static* l
 
 Note that if you are distributing your ofxMSATensorFlow application to another computer, you will also need to distribute the *libtensorflow_cc.so* file, and repeat this step on that computer.
 
-##5. Example Project files, Install QT Creator [optional] or XCode
+##5. Example Project files, QT Creator [optional] v XCode
 The ofxMSATensorFlow example project files are for QT Creator (currently my fav C++ IDE) and should work on both Linux and OSX. So the quickest way to get up and running would be to use QT Creator, even on OSX (instead of XCode). Follow instructions to download and set it up at
 http://openframeworks.cc/setup/qtcreator (you do **not** need Qt SDK. just the IDE).
 It shouldn't be too hard to setup a new projects for other IDEs.
