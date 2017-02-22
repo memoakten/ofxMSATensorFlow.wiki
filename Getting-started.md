@@ -30,7 +30,9 @@ The ofxMSATensorFlow example project files are for QT Creator (currently my fav 
 http://openframeworks.cc/setup/qtcreator (you do **not** need Qt SDK. just the IDE).
 It shouldn't be too hard to setup a new projects for other IDEs.
 
-The awesome *projectGenerator* bundled with openframeworks can create working xcode projects with the addon. To use another IDE just add the one library and set the header include paths in ofxMSATensorFlow/libs.
+The awesome *ProjectGenerator* bundled with openframeworks can create working xcode projects with the addon. (Note, right now the ProjectGenerator adds the non-existent ofApp.h/ofApp.cpp/main.cpp files to the project causing it to not compile, just remove them).
+
+To use another IDE just add the one library and set the header include paths in ofxMSATensorFlow/libs.
 
 ##6. ???
 
