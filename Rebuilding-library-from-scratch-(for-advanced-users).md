@@ -11,7 +11,7 @@ Follow instructions at https://www.tensorflow.org/install/install_sources until 
 4. [OPTIONAL] setup GPU stuff (CUDA, cuDNN)
 5. run configure
 
-##2. Build the *libtensorflow_cc.so* library
+##2. Build the `libtensorflow_cc.so` library
 You do not need to build or install the pip package (unless you want to for some reason).
 Instead, build the libtensorflow_cc target:
 
@@ -24,18 +24,19 @@ Instead, build the libtensorflow_cc target:
 >     # for debug lib
 >     bazel build //tensorflow:libtensorflow_cc.so
 
-This will build a *libtensorflow_cc.so* file in *[your_tensorflow_src_path]/bazel-bin/tensorflow*
+This will build a `libtensorflow_cc.so` file in `[your_tensorflow_src_path]/bazel-bin/tensorflow`
 
 
 ##3. Copy library and set search path
-Copy the *libtensorflow.so* to the relevant folders and update library search path (same step as in [Getting Started](https://github.com/memo/ofxMSATensorFlow/wiki/Getting-started))
+Copy the `libtensorflow.so` to the relevant folders and update library search path (same step as in [Getting Started](https://github.com/memo/ofxMSATensorFlow/wiki/Getting-started))
 
 ##4. Copy Tensorflow Headers
-If you are upgrading to a new version of tensorflow, there might be new *tensorflow* headers (you'll realise this is the case if you get compiler errors referencing missing tensorflow headers). If this is the case, you'll need to copy all of the tensorflow headers to the correct folders in *ofxMSATensorFlow / libs / tensorflow / include*. I wrote a script that does this in *[ofxMSATensorFlow / scripts / copy_headers.sh](https://github.com/memo/ofxMSATensorFlow/blob/master/scripts/copy_headers.sh)*. Note, if the new version of tensorflow has radically different folder structure, then this script might give errors. It is quite human-readable so feel free to edit. 
+If you are upgrading to a new version of tensorflow, there might be new *tensorflow* headers (you'll realise this is the case if you get compiler errors referencing missing tensorflow headers). If this is the case, you'll need to copy all of the tensorflow headers to the correct folders in `ofxMSATensorFlow/libs/tensorflow/include`. I wrote a script that does this in [ofxMSATensorFlow/scripts/copy_headers.sh](https://github.com/memo/ofxMSATensorFlow/blob/master/scripts/copy_headers.sh). Note, if the new version of tensorflow has radically different folder structure, then this script might give errors. It is quite human-readable so feel free to edit. 
+
 
 ##5. Copy Protobuf headers
-If you are upgrading to a new version of tensorflow which requires a new version of protobuf, there might be new *protobuf* headers (you'll realise this is the case if you get compiler errors referencing missing or out of date protobuf headers). If this is the case, you'll need to copy the required protobuf headers to *ofxMSATensorFlow / libs / google / include / google / protobuf*
+If you are upgrading to a new version of tensorflow which requires a new version of protobuf, there might be new *protobuf* headers (you'll realise this is the case if you get compiler errors referencing missing or out of date protobuf headers). If this is the case, you'll need to copy the required protobuf headers to `ofxMSATensorFlow/libs/google/include/google/protobuf`
 
 1. Download the specific version of protobuf required from https://github.com/google/protobuf/releases
 2. Install as explained at https://github.com/google/protobuf/tree/master/src
-2. Copy the installed header files from /usr/local/include/google/protobuf (or wherever you installed it) to *ofxMSATensorFlow / libs / google / include / google / protobuf*
+2. Copy the installed header files from `/usr/local/include/google/protobuf` (or wherever you installed it) to `ofxMSATensorFlow/libs/google/include/google/protobuf`
