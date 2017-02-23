@@ -1,3 +1,15 @@
+Common tensorflow installation problems can be found  on the [tensorflow website](https://www.tensorflow.org/install/install_sources#common_installation_problems). Below are some other known issues or common gotchas relating to the addon. 
+
+---
+
+**libstdc++.so.6: version `GLIBCXX_3.4.20' not found**
+
+Application compiles and links fine, but exits on startup with errors similar to the above. 
+
+try `sudo apt-get install libstdc++6`, or `conda install libgcc` if you use anaconda. 
+
+---
+
 **Jpegs don't load**
 
 This may be unique to my system, but jpegs don't load for some reason! ofImage.load doesn't work with jpegs. FreeImage_Load fails. Neither does cvLoadImage (or cv::imread). If I don't use tensorflow, it works. If I use tensorflow, it doesn't. Just fails silently. Needs serious investigation. PNGs work fine.
@@ -24,7 +36,7 @@ This isn't really a question or a major problem, but a note. I had to #undef a b
 
 **Does the version of tensorflow that I have installed in python (e.g. via pip) need to match the version of tensorflow that I use in ofxMSATensorFlow?**
 
-Strongly recommended, but not *essential*. When you install the tensorflow python package (e.g. via pip), its binaries and headers will live somewhere inside your python distribution (typically in a folder called *site-packages*). This is completely independent to the tensorflow library and headers used by ofxMSATensorFlow (which will typically be inside *[your_openframeworks_folder] / addons / ofxMSATensorFlow / libs / tensorflow*). So the two can be different, and if you use python tensorflow independently to C++/openframeworks/ofxMSATensorFlow then there should be no problem. **However**, if you plan on building and training models in python, saving them out and loading the pretrained models in openframeworks with ofxMSATensorFlow, then it's highly recommended that the versions do match, to avoid incompatibilities between file formats, operators etc. 
+Strongly recommended, but not *essential*. When you install the tensorflow python package (e.g. via pip), its binaries and headers will live somewhere inside your python distribution (typically in a folder called *site-packages*). This is completely independent to the tensorflow library and headers used by ofxMSATensorFlow (which will typically be inside `[your_openframeworks_folder]/addons/ofxMSATensorFlow/libs/tensorflow`). So the two can be different, and if you use python tensorflow independently to C++/openframeworks/ofxMSATensorFlow then there should be no problem. **However**, if you plan on building and training models in python, saving them out and loading the pretrained models in openframeworks with ofxMSATensorFlow, then it's highly recommended that the versions do match, to avoid incompatibilities between file formats, operators etc. 
 
 ---
 
