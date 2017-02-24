@@ -12,7 +12,7 @@ try `sudo apt-get install libstdc++6`, or `conda install libgcc` if you use anac
 
 **Jpegs don't load**
 
-This may be unique to my system, but jpegs don't load for some reason! ofImage.load doesn't work with jpegs. FreeImage_Load fails. Neither does cvLoadImage (or cv::imread). If I don't use tensorflow, it works. If I use tensorflow, it doesn't. Just fails silently. Needs serious investigation. PNGs work fine.
+This may be unique to my system, but jpegs don't load for some reason! ofImage.load doesn't work with jpegs. FreeImage_Load fails. Neither does cvLoadImage (or cv::imread). If I don't use tensorflow, it works. If I use tensorflow, it doesn't. Just fails silently. Needs serious investigation. PNGs work fine. Also see https://github.com/tensorflow/tensorflow/issues/1924
 
 ---
 
