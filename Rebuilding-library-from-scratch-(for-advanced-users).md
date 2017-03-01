@@ -26,6 +26,8 @@ Instead, build the libtensorflow_cc target:
 
 This will build a `libtensorflow_cc.so` file in `[your_tensorflow_src_path]/bazel-bin/tensorflow`
 
+*I've been told that on OSX the lib will contain a machine specific id. To clean it, run `install_name_tool -id <in_path> <out_path>`. See [#14](https://github.com/memo/ofxMSATensorFlow/issues/14)*.
+
 
 ##Copy library and set search path
 Copy the `libtensorflow.so` to the relevant folders and update library search path (same step as in [Getting Started](https://github.com/memo/ofxMSATensorFlow/wiki/Getting-started))
