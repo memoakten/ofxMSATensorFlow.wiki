@@ -5,7 +5,7 @@ If you'd like to upgrade the addon's tensorflow to a new version, or rebuild the
 ## Get the tensorflow source
 Follow instructions at https://www.tensorflow.org/install/install_sources until the build command. i.e.:
 
-1. install dependencies (including Bazel)
+1. install dependencies (including [Bazel](https://bazel.build/versions/master/docs/install.html))
 2. clone tensorflow repo. ~~use [my tensorflow repo](https://github.com/memo/tensorflow) as I have a modified bazel BUILD file~~ 
 3. [OPTIONAL] checkout a specific tensorflow src branch (e.g. r1.0)
 4. [OPTIONAL] setup GPU stuff (CUDA, cuDNN)
