@@ -1,6 +1,6 @@
 First, I should say that I'm *hugely* indebted that you are releasing your code and/or trained models. A million thanks!
 
-You would do me (and potentially others) a huge favour if you were to make **a few tiny tweaks** to your code, and save me from forking so many repos just to make these tiny changes, such as [this](https://github.com/memo/pix2pix-tensorflow), [this](https://github.com/memo/write-rnn-tensorflow) or [this](https://github.com/memo/char-rnn-tensorflow).
+You would do me (and potentially others) a huge favour if you were to make **a few tiny tweaks** to your code, and save me from forking so many repos just to make these tiny changes :) (such as [this](https://github.com/memo/pix2pix-tensorflow), [this](https://github.com/memo/write-rnn-tensorflow) or [this](https://github.com/memo/char-rnn-tensorflow)).
 
 Details are explained [here](https://github.com/memo/ofxMSATensorFlow/wiki/Loading-and-using-trained-tensorflow-models-in-openFrameworks), but in short it would be *amazing* if you could:
 
