@@ -3,6 +3,7 @@
 * The trained model needs to be exported as a single self contained, pruned and frozen graph definition protobuf (.pb).
 * Any operators used for input (feeding) and fetching (output) needs to have a name, that you know.
 
+
 # Long Version
 A common overview of setting up and training a model in tensorflow can be summarised as:
 
@@ -48,22 +49,3 @@ In line 34 `self.input_data = tf.placeholder(dtype=tf.float32, shape=[None, args
 You will see quite a few `tf.identity` commands. E.g. line 52, 119-125. These are there simply to give the nodes a name. I.e. they take a node, add another node to it (which doesn't do much, just identity transform), but crucially, that node can have a name, which will be saved in the frozen graph can later be accessed in C++. (Note, tf.identity also merges multiple tensors together, but that's another detail).
 
 Also sometimes stacking can help. E.g. in line 130 by stacking all of the Mixture Density Network parameters into a single op, I can reference them all by a single name. 
-
-
-# Kind request to tensorflow opensource model developers
-First, I should say that I'm *hugely* indebted that you are releasing your code and/or trained models. A million thanks!
-
-You would do me (and potentially others) a huge favour if you were to make **a few tiny tweaks** to your code, and save me from forking so many repos just to make these tiny changes, such as [this](https://github.com/memo/pix2pix-tensorflow), [this](https://github.com/memo/write-rnn-tensorflow) or [this](https://github.com/memo/char-rnn-tensorflow).
-
-It would be *amazing* if you could:
-
-* Give input / output operators human readable names (This of course includes things like LSTM states, stacking, or adding tf.identity if need e.g. see [this commit](https://github.com/memo/write-rnn-tensorflow/commit/ddcf4c0838eed0580386f43de4e6f45bf04d6828)). Heck, even throw in a comment or two indicating what these  names are! :)
-* if you have an export option, why not throw in a pruned and frozen graph_def export? AFAIK it's just one line of code:
-
-        tf.train.write_graph(
-                tf.graph_util.convert_variables_to_constants(sess, sess.graph_def, [output nodes])
-                output_dir,
-                'graph_frz.pb',
-                as_text=False)
-
-Thank you please!
