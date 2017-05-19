@@ -1,3 +1,8 @@
+# Short Version
+* The trained model needs to be exported as a single self contained, pruned and frozen graph definition protobuf (.pb).
+* Any operators used for input (feeding) and fetching (output) needs to have a name, that you know.
+
+# Long Version
 A common overview of setting up and training a model in tensorflow can be summarised as:
 
 * define a [model architecture](https://www.tensorflow.org/get_started/graph_viz) (aka **graph definition** aka **graph_def**)
@@ -10,10 +15,10 @@ A common overview of setting up and training a model in tensorflow can be summar
 Currently the most popular environment for building and training models is the tensorflow python API. It is the most complete API, and most of the tensorflow community use it, and most examples out there are in python. 
 
 
-# Saving and Loading Trained Models
+## Saving and Loading Trained Models
 When it comes to saving and loading a trained tensorflow model there are a few options and gotchas. 
 
-##Saving checkpoint files
+### Saving checkpoint files
 This is what most examples do and it's the easiest and most convenient. As the model is training, it's wise to regularly save checkpoint files using [tf.train.Saver](https://www.tensorflow.org/programmers_guide/variables). This way if the training crashes or ends before converging, one can carry on training from the last checkpoint. 
 
 However, this format is not suitable for distribution, as it does not contain the *model architecture*. It only contains the values of the variables. In order to load and use checkpoint files, one must first construct the architecture exactly as it was when the checkpoint file was saved, and then load the checkpoint file. 
@@ -21,16 +26,16 @@ However, this format is not suitable for distribution, as it does not contain th
 For this reason, most python tensorflow examples first build the architecture by code, and then load the checkpoint file. In fact they use the same architecture building code for training and for inference, by simply including the same .py file. This is great for python users, but not for model distribution.
 
 
-##Saving graph_def
+### Saving graph_def
 The function [tf.train.write_graph](https://www.tensorflow.org/api_docs/python/tf/train/write_graph) saves the current graph_def (i.e. architecture) to a single binary (or text) file. However, this simply saves the *architecture* and not the *values of the variables*. So it cannot be used to distribute the trained model. 
 
 
-##Metagraph
+### Metagraph
 It seems clear that one needs to distribute the graph_def and checkpoint file to distribute a trained model. To avoid the countless workarounds floating in countless github issues and stackoverflow questions, more recently [a metagraph API](https://www.tensorflow.org/programmers_guide/meta_graph) was introduced. This is a simple way of combining the above two into a single file, which is great.
 
 Unfortunately, as far as I know, there is currently no C++ API to load checkpoint files or metagraph files. 
 
-##Graph Freezing (and pruning)
+### Graph Freezing (and pruning)
 Graph **freezing** is a process whereby after training, the *variables* in a graph are replaced by *constants* of the same value (bear in mind there might be millions of variables in a graph). Also, it's common to **prune** the graph, i.e. remove parts of the graph which is only needed for training, and not necessary for inference (e.g. all the stuff used for calculating the cost, managing gradients etc). Once *pruned* and *frozen*, the graph_def can be saved as normal with [tf.train.write_graph](https://www.tensorflow.org/api_docs/python/tf/train/write_graph) and it will contain the trained variable values (as constants) and will not have any unnecessary nodes.
 
 Tensorflow provide a utility to do this called [freeze_graph.py](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/python/tools/freeze_graph.py). This takes a graph_def file (which contains the architecture), a checkpoint file (which contains the values of the variables), and a list of desired output nodes (so the utility can determine how to prune the graph). The utility then prunes, freezes, and saves a graph_def file. 
@@ -38,7 +43,7 @@ Tensorflow provide a utility to do this called [freeze_graph.py](https://github.
 Alternatively, there are a few inbuilt tensorflow utility functions to do this as well, e.g. [tf.graph_util.convert_variables_to_constants](https://www.tensorflow.org/api_docs/python/tf/graph_util). I demonstrate this in https://github.com/memo/char-rnn-tensorflow/blob/master/sample.py and https://github.com/memo/write-rnn-tensorflow/blob/master/sample.py.
 
 
-#Referencing Nodes for Feed and Fetch. 
+## Referencing Nodes for Feed and Fetch. 
 
 The basic idea of 'running a model' for inference in tensorflow is that you 'feed' various input nodes some data, and you request to 'fetch' the output of various other nodes in the graph. There isn't necessarily one input and one output. The architecture can be quite complicated, hence it's called a '[graph]'(https://www.tensorflow.org/get_started/graph_viz). This is why we need to specifically indicate which bits of data we are feeding to which nodes, and which nodes we would like to fetch the output from. E.g. The python code below feeds `data1` to `inode1`, `data2` to `inode2`, `data3` to `inode3`. Then it runs the model (i.e. pipes that data through all of the operators in the computation graph), and returns the results of `onode1` and `onode2`, and saves them in the variables `output1` and `output2`. 
 
