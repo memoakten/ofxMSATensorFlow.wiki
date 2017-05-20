@@ -22,12 +22,6 @@ Whatever it is that implements ofSystemDialog, was compiled with protobuf 2.6.1 
 
 ---
 
-**Trained variables not saved**
-
-This is not an issue of ofxMSATensorFlow, but note that graphdefs saved from python don't save the trained parameters. I.e. Python's tf.train.write_graph method saves the graph, but not save the variable values (parameters) of the model - which is no good if you want to load a trained model. (And I don't think there is a C++ loader for the checkpoint files). So I have implemented a hack workaround for this which can be seen in the MNIST example. However, TensoFlow have recently introduced a [freeze_graph](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/python/tools/freeze_graph.py) util which does this more efficiently, but I haven't integrated it into the examples yet. Though nothing is stopping you from using this util to 'freeze' your trained models into 
-
----
-
 **X.h #defines**
 
 This isn't really a question or a major problem, but a note. I had to #undef a bunch of special names that were #defined in X.h, such as Success, Status, None, Complex, BadColor etc. They were all #defined as ints and was preventing tensorflow from compiling. I don't know if this has any side effects. 
