@@ -29,7 +29,13 @@ Alternatively, graph **freezing** is a process whereby after training, the *vari
 
 Tensorflow provide a utility to do this called **[freeze_graph.py](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/python/tools/freeze_graph.py)**. 
 
-Alternatively, there are a few inbuilt tensorflow utility functions to do this as well, e.g. [tf.graph_util.convert_variables_to_constants](https://www.tensorflow.org/api_docs/python/tf/graph_util). I demonstrate this in my versions of [pix2pix-tensorflow](https://github.com/memo/pix2pix-tensorflow/commit/9e40dd09ebb66714bc21c82edd9c78ac8b013a2c), [char-rnn-tensorflow](https://github.com/memo/char-rnn-tensorflow/blob/master/sample.py), [write-rnn-tensorflow](https://github.com/memo/write-rnn-tensorflow/blob/master/sample.py).
+Alternatively, there are a few inbuilt tensorflow utility functions to do this as well, e.g. [tf.graph_util.convert_variables_to_constants](https://www.tensorflow.org/api_docs/python/tf/graph_util). I demonstrate this in my versions of [pix2pix-tensorflow](https://github.com/memo/pix2pix-tensorflow/commit/9e40dd09ebb66714bc21c82edd9c78ac8b013a2c), [char-rnn-tensorflow](https://github.com/memo/char-rnn-tensorflow/blob/master/sample.py), [write-rnn-tensorflow](https://github.com/memo/write-rnn-tensorflow/blob/master/sample.py). In summary, with one line of code you can prune the graph and convert variables to constants:
+
+        tf.train.write_graph(
+                tf.graph_util.convert_variables_to_constants(sess, sess.graph_def, [output nodes])
+                output_dir,
+                'graph_frz.pb',
+                as_text=False)
 
 
 
