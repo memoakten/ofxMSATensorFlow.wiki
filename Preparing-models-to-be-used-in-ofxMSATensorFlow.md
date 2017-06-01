@@ -1,4 +1,4 @@
-This document contains information on how to prepare models to be used in openframeworks / ofxMSATensorFlow. 
+This document contains information on how to prepare, train and export models to be used in openframeworks / ofxMSATensorFlow. 
 
 # Short Version
 * The trained model needs to be exported as a single self contained, pruned and frozen graph definition protobuf (.pb).
