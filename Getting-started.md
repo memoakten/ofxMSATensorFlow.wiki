@@ -16,7 +16,7 @@ Download `lib_TFXX_XXX.tar.gz` for your system/platform from [releases](https://
 
 
 ## Copy library and set search path
-Copy the `libtensorflow_cc.so` file to `ofxMSATensorFlow/libs/tensorflow/[linux64 or osx]/libtensorflow_cc.so`
+Copy the `libtensorflow_cc.so` file to `ofxMSATensorFlow/libs/tensorflow/lib/[linux64 or osx]/libtensorflow_cc.so`
 
 Note that the `libtensorflow_cc.so` file is a *shared* library, not a *static* library (as is the convention with openframeworks addons, making executables self-contained, and much easier to distribute). So when running an application that uses ofxMSATensorFlow, the operating system will need access to the `libtensorflow_cc.so` file, and will need to know where to find it. You have a few options:
 
